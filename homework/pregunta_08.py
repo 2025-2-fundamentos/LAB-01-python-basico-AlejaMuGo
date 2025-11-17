@@ -4,7 +4,7 @@ datos requeridos se encuentran en el archivo data.csv. En este laboratorio
 solo puede utilizar las funciones y librerias basicas de python. No puede
 utilizar pandas, numpy o scipy.
 """
-
+from pathlib import Path
 
 def pregunta_08():
     """
@@ -27,3 +27,30 @@ def pregunta_08():
      (9, ['A', 'B', 'C', 'E'])]
 
     """
+    base_dir = Path(__file__).resolve().parent
+    ruta = base_dir.parent / "files" / "input" / "data.csv"
+
+    asociaciones = {}
+
+    with ruta.open("r", encoding="utf-8") as f:
+        for linea in f:
+            linea = linea.strip()
+            if not linea:
+                continue
+
+            columnas = linea.split("\t")
+            letra = columnas[0]
+            valor = int(columnas[1])
+
+            if valor not in asociaciones:
+                asociaciones[valor] = set()
+
+            asociaciones[valor].add(letra)
+
+    resultado = []
+    for valor in sorted(asociaciones.keys()):
+        letras_ordenadas = sorted(asociaciones[valor])
+        resultado.append((valor, letras_ordenadas))
+
+    return resultado
+print(pregunta_08())
